@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internal CSS Experiment</title>
+
+    <!-- INTERNAL CSS STARTS HERE -->
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        #main-header {
+            background-color: rgb(30, 58, 138);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+        h2, h3 {
+            color: #1e3a8a;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            padding: 1.5em;
+            margin: 20px auto;
+            max-width: 800px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .highlight-box {
+            background-color: rgba(59, 130, 246, 0.15);
+            border: 1px solid hsl(217, 91%, 60%);
+            padding: 12px;
+            border-radius: 5px;
+        }
+
+        .styled-text {
+            font-family: Georgia, serif;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            text-align: justify;
+            text-decoration: underline wavy #ef4444;
+        }
+    </style>
+    <!-- INTERNAL CSS ENDS HERE -->
+
+</head>
+<body>
+
+    <header id="main-header">
+        <h1>Internal CSS Demonstration</h1>
+        <p>All styles are written inside the &lt;style&gt; tag in the &lt;head&gt; section.</p>
+    </header>
+
+    <section class="card">
+        <h2>Selectors & Colors</h2>
+        <p class="highlight-box">This box is styled using a Class Selector and RGBA/HSL colors.</p>
+    </section>
+
+    <section class="card">
+        <h2>Typography & Text Styling</h2>
+        <p class="styled-text">
+            This paragraph demonstrates Georgia serif font, justified alignment, line height, and wavy underline decoration.
+        </p>
+    </section>
+
+</body>
+</html>

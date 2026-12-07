@@ -1,0 +1,1 @@
+Aim: To design and style a webpage demonstrating the three methods of applying CSS (Inline, Internal, and External) alongside CSS selectors, color models, measurement units, typography, and text styling properties.
