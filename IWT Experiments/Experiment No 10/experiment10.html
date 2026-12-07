@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"> <!-- Language attribute helps screen readers pronounce words correctly -->
+<head>
+    <meta charset="UTF-8">
+    <title>Accessible Student Portal | Chitkara University</title>
+</head>
+<body>
+
+    <!-- Skip to main content link for keyboard users -->
+    <a href="#main-content">Skip to main content</a>
+
+    <header>
+        <!-- Meaningful alternative text for the image -->
+        <img src="https://www.chitkara.edu.in/wp-content/uploads/2022/03/Chitkara_University_XGeOXIz_SZpwOzM.jpeg" alt="Chitkara University Official Logo" width="200">
+        <h1>Student Dashboard</h1>
+        
+            <p><mark><strong>System Alert:</strong> Your registration form has been successfully processed.</mark></p>
+        </div>
+    </header>
+    <hr>
+
+    <!-- Navigation with an aria-label to identify it to screen readers -->
+    <nav aria-label="Main Menu">
+        <h2>Portal Menu</h2>
+        <ul>
+            <li><a href="#announcements">Latest Announcements</a></li>
+            <li><a href="#support-form">Accessibility Support Form</a></li>
+        </ul>
+    </nav>
+    <hr>
+
+    <main id="main-content">
+        <section id="announcements">
+            <h2>Latest Announcements</h2>
+            <ul>
+                <li>Library hours extended during finals week.</li>
+                <li>New accessibility ramps installed near Block B.</li>
+            </ul>
+        </section>
+        <hr>
+
+        <section id="support-form">
+            <h2>Accessibility Support Form</h2>
+            <p>If you require specific accommodations, please fill out this form.</p>
+
+            <form action="/submit-accommodations" method="POST">
+                
+                <!-- Explicitly linked labels and inputs -->
+                <label for="studentName">Full Name:</label>
+                <input type="text" id="studentName" name="studentName" required aria-required="true"><br><br>
+
+                <label for="studentID">Student ID:</label>
+                <!-- aria-describedby links this input to the helper text below it -->
+                <input type="text" id="studentID" name="studentID" aria-describedby="id-help" required aria-required="true">
+                <p id="id-help"><small><em>Format: 10 digits found on your student ID card.</em></small></p><br>
+
+                <!-- Fieldset provides context for radio buttons for screen reader users -->
+                <fieldset>
+                    <legend>Preferred Contact Method</legend>
+                    <input type="radio" id="contactEmail" name="contactMethod" value="Email" checked>
+                    <label for="contactEmail">University Email</label><br>
+                    
+                    <input type="radio" id="contactPhone" name="contactMethod" value="Phone">
+                    <label for="contactPhone">Phone Call</label>
+                </fieldset>
+                <br>
+
+                <label for="accommodationDetails">Accommodation Details:</label><br>
+                <textarea id="accommodationDetails" name="accommodationDetails" rows="4" cols="50" required aria-required="true" placeholder="Describe the assistance you need..."></textarea><br><br>
+
+                <!-- Buttons are naturally keyboard focusable -->
+                <button type="submit">Submit Request</button>
+                <button type="reset">Clear Form</button>
+
+            </form>
+        </section>
+    </main>
+    <hr>
+
+    <footer>
+        <p>If you have trouble using this form, email <a href="mailto:support@chitkara.edu.in">support@chitkara.edu.in</a> for assistance.</p>
+    </footer>
+
+</body>
+</html>

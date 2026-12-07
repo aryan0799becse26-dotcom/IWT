@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HTML5 Validation Form</title>
+</head>
+<body>
+
+    <!-- University Logo -->
+    <img src="https://www.chitkara.edu.in/wp-content/uploads/2022/03/Chitkara_University_XGeOXIz_SZpwOzM.jpeg" alt="Chitkara University Logo" width="250">
+    
+    <h1>Advanced Student Registration</h1>
+    <p>This form demonstrates HTML5 input validation. All fields must meet specific criteria.</p>
+
+    <form action="/submit" method="POST">
+        
+        <!-- Text Field with required, minlength, maxlength, and pattern -->
+        <label for="fullName">Full Name (Letters only, 3-50 chars):</label><br>
+        <input type="text" id="fullName" name="fullName" required minlength="3" maxlength="50" pattern="[A-Za-z\s]+" title="Please enter only letters and spaces"><br><br>
+
+        <!-- Email Field with type="email" and required -->
+        <label for="emailAddress">University Email:</label><br>
+        <input type="email" id="emailAddress" name="emailAddress" required title="Please enter a valid email address"><br><br>
+
+        <!-- Telephone Field with pattern for exactly 10 digits -->
+        <label for="phoneNumber">Phone Number (10 digits exactly):</label><br>
+        <input type="tel" id="phoneNumber" name="phoneNumber" required pattern="[0-9]{10}" title="Please enter a 10-digit mobile number without spaces or dashes"><br><br>
+
+        <!-- Number Field with min and max -->
+        <label for="studentAge">Student Age (Between 17 and 30):</label><br>
+        <input type="number" id="studentAge" name="studentAge" required min="17" max="30" title="Age must be between 17 and 30 for this program"><br><br>
+
+        <!-- Password Field with minlength -->
+        <label for="securePassword">Account Password (Min 8 characters):</label><br>
+        <input type="password" id="securePassword" name="securePassword" required minlength="8" title="Password must be at least 8 characters long"><br><br>
+
+        <!-- Example Image for ID criteria -->
+        <p>Please ensure your ID photo meets the 200x200 requirement:</p>
+        <img src="https://via.placeholder.com/200x200?text=Valid+ID+Photo" alt="ID Photo Example"><br><br>
+
+        <!-- Submit Button -->
+        <button type="submit">Validate & Submit</button>
+        <button type="reset">Reset Form</button>
+
+    </form>
+
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Essential viewport meta tag for mobile scaling -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Chronicle - Responsive News Portal</title>
+    <style>
+        /* Base Root Font Size (1rem = 16px) */
+        html {
+            font-size: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            background-color: #f4f4f2;
+            color: #1a1a1a;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* Header using relative units */
+        .site-header {
+            background-color: #111827;
+            color: #ffffff;
+            padding: 1.25rem 4%;
+            text-align: center;
+        }
+
+        .site-header h1 {
+            font-size: 1.75rem;
+            margin: 0 0 0.3rem 0;
+            letter-spacing: 0.05em;
+        }
+
+        .site-header p {
+            font-family: Arial, sans-serif;
+            font-size: 0.85rem;
+            color: #d1d5db;
+            margin: 0;
+        }
+
+        /* Responsive Navigation Bar */
+        .nav-bar {
+            background-color: #1f2937;
+            padding: 0.6rem 4%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            font-family: Arial, sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .nav-bar a {
+            color: #f9fafb;
+            text-decoration: none;
+        }
+
+        .nav-bar a:hover {
+            text-decoration: underline;
+        }
+
+        /* Fluid Page Wrapper (% and rem) */
+        .portal-wrapper {
+            width: 92%;
+            max-width: 75rem; /* 1200px */
+            margin: 1.5rem auto;
+        }
+
+        /* Hero Section using Viewport Height (vh) */
+        .lead-story {
+            background-color: #ffffff;
+            border-left: 0.35rem solid #b91c1c;
+            padding: 1.5rem;
+            min-height: 28vh;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-radius: 0.25rem;
+        }
+
+        .category-badge {
+            font-family: Arial, sans-serif;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #b91c1c;
+            margin-bottom: 0.5em;
+        }
+
+        .lead-story h2 {
+            font-size: 1.5rem;
+            margin: 0 0 0.75rem 0;
+        }
+
+        .lead-story p {
+            font-size: 1rem;
+            color: #374151;
+            margin: 0;
+        }
+
+        /* Mobile-First Layout: Single Column by Default */
+        .news-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .articles-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .news-card {
+            background-color: #ffffff;
+            padding: 1.25rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.25rem;
+        }
+
+        .news-card h3 {
+            font-size: 1.2rem;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .news-card p {
+            font-size: 0.95rem;
+            color: #4b5563;
+            margin: 0;
+        }
+
+        /* Trending Sidebar */
+        .sidebar {
+            background-color: #ffffff;
+            padding: 1.25rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.25rem;
+            font-family: Arial, sans-serif;
+        }
+
+        .sidebar h3 {
+            font-size: 1.1rem;
+            margin: 0 0 0.75rem 0;
+            border-bottom: 2px solid #111827;
+            padding-bottom: 0.4rem;
+        }
+
+        .sidebar ul {
+            padding-left: 1.2rem;
+            margin: 0;
+        }
+
+        .sidebar li {
+            font-size: 0.9rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .site-footer {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            font-size: 0.85rem;
+            color: #6b7280;
+            padding: 1.5rem 4%;
+            border-top: 1px solid #d1d5db;
+            margin-top: 2rem;
+        }
+
+        /* =========================================
+           BREAKPOINT 1: Tablets (768px and above)
+           ========================================= */
+        @media (min-width: 768px) {
+            .site-header h1 {
+                font-size: 2.25rem;
+            }
+
+            .lead-story h2 {
+                font-size: 2rem;
+            }
+
+            /* Arrange news cards in a 2-column grid on tablets */
+            .articles-column {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .news-card {
+                flex: 1 1 46%;
+            }
+        }
+
+        /* =========================================
+           BREAKPOINT 2: Desktops (1024px and above)
+           ========================================= */
+        @media (min-width: 1024px) {
+            /* Place main articles (70%) beside sidebar (30%) */
+            .news-layout {
+                flex-direction: row;
+                align-items: flex-start;
+            }
+
+            .articles-column {
+                flex: 2.5;
+            }
+
+            .sidebar {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <h1>THE DAILY CHRONICLE</h1>
+        <p>Global News &bull; Technology &bull; Science &bull; Culture</p>
+    </header>
+
+    <nav class="nav-bar">
+        <a href="#">World</a>
+        <a href="#">Technology</a>
+        <a href="#">Science</a>
+        <a href="#">Business</a>
+        <a href="#">Sports</a>
+    </nav>
+
+    <div class="portal-wrapper">
+        <!-- Hero Breaking News Banner -->
+        <section class="lead-story">
+            <span class="category-badge">Breaking News</span>
+            <h2>Next-Generation Solar Grids Reach Record Efficiency Across Urban Centers</h2>
+            <p>Engineers report a 32% surge in clean energy output following the rollout of modular micro-grid storage systems across major metropolitan regions.</p>
+        </section>
+
+        <!-- Responsive Main Content + Sidebar -->
+        <div class="news-layout">
+            <main class="articles-column">
+                <article class="news-card">
+                    <span class="category-badge">Technology</span>
+                    <h3>Open-Source AI Tools Accelerate Local Language Translation</h3>
+                    <p>Researchers have released lightweight models capable of running offline on low-power mobile devices.</p>
+                </article>
+
+                <article class="news-card">
+                    <span class="category-badge">Science</span>
+                    <h3>Deep-Ocean Mapping Reveals Uncharted Seamount Ecosystems</h3>
+                    <p>Autonomous underwater vehicles surveyed over 4,000 square kilometers of seabed this season.</p>
+                </article>
+
+                <article class="news-card">
+                    <span class="category-badge">Business</span>
+                    <h3>Small Manufacturing Hubs Adopt Automated Quality Inspection</h3>
+                    <p>Affordable camera-based sensors are helping regional workshops cut material waste by nearly half.</p>
+                </article>
+
+                <article class="news-card">
+                    <span class="category-badge">Environment</span>
+                    <h3>Urban Reforestation Projects Lower Summer Street Temperatures</h3>
+                    <p>Satellite thermal imaging confirms cooling drops of up to 3°C in newly planted city corridors.</p>
+                </article>
+            </main>
+
+            <aside class="sidebar">
+                <h3>Trending Headlines</h3>
+                <ul>
+                    <li>Global semiconductor supply chains expand regional capacity</li>
+                    <li>High-speed rail corridors connect three industrial zones</li>
+                    <li>New battery chemistry cuts electric bus charging time to 12 minutes</li>
+                    <li>University teams launch student-built cubesat mission</li>
+                </ul>
+            </aside>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        &copy; 2026 The Daily Chronicle &mdash; Responsive Web Design Experiment
+    </footer>
+
+</body>
+</html>
